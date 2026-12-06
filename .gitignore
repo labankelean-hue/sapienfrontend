@@ -1,0 +1,55 @@
+# Environment / secrets — never commit
+.env
+.env.*
+!.env.example
+
+# Logs
+logs
+*.log
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+pnpm-debug.log*
+lerna-debug.log*
+
+node_modules
+dist
+dist-ssr
+.output
+.vinxi
+.tanstack/**
+.nitro
+*.local
+
+# Wrangler / Cloudflare
+.wrangler/
+.dev.vars
+
+# Secrets / credentials — never commit (S0-006 findings)
+sappen ssh acces/
+release-upload/env.json
+supabase/data-export/
+supabase/dump-all.sql
+
+# Machine-local tooling & build artifacts
+.tools/
+pos-desktop/release/
+pos-desktop/release-verify/
+pos-desktop/dist-electron/
+
+# Stray local artifacts
+nul
+probe-*.json
+res2.jsonl
+*.zip
+
+# Editor directories and files
+.vscode/*
+!.vscode/extensions.json
+.idea
+.DS_Store
+*.suo
+*.ntvs*
+*.njsproj
+*.sln
+*.sw?

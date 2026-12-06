@@ -1,0 +1,159 @@
+{
+  "contract_version": "1.0.0",
+  "api_version": "v1",
+  "base_url_template": "https://<sapien-pos-host>/api/bridge/v1",
+  "authentication": {
+    "scheme": "bearer",
+    "header": "Authorization",
+    "format": "Bearer <token>",
+    "notes": "Token is a Laravel Sanctum personal access token issued to a dedicated bridge user with a manager-or-above role. Store it as a secret (e.g. SAPIEN_BRIDGE_TOKEN); never commit it."
+  },
+  "conventions": {
+    "envelope": "All responses are JSON. Success payloads are wrapped in { \"data\": ... }. Errors use the Laravel API error shape with a machine-readable `code`.",
+    "idempotency": "Pass a unique `request_id` query parameter (or `Idempotency-Key` header) when issuing a batch. Replays return the originally stored batch byte-for-byte with `replayed: true`.",
+    "cursors": "`cursor_out` is an opaque, URL-safe token. Pass it back unchanged as `cursor` to continue. Do not parse or construct cursors.",
+    "upsert_semantics": "Rows are exported as flat objects keyed by primary key `id`. The destination MUST upsert by `id`; the bridge does not emit tombstones for hard deletes."
+  },
+  "endpoints": [
+    {
+      "method": "GET",
+      "path": "/manifest",
+      "summary": "Approved table/field manifest in FK-safe export order.",
+      "response": {
+        "data": {
+          "contract_version": "string",
+          "api_version": "string",
+          "generated_at": "ISO-8601",
+          "limits": { "default_batch_size": "integer", "max_batch_size": "integer" },
+          "tables": [
+            {
+              "name": "string",
+              "cursor_column": "string",
+              "mutation_tracking": "updated_at|created_at|none",
+              "fields": ["string"],
+              "depends_on": ["string"]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "method": "GET",
+      "path": "/exports/{table}",
+      "summary": "Issue the next bounded export batch for an approved table.",
+      "params": {
+        "table": "path; must appear in manifest.tables[].name",
+        "cursor": "query; opaque cursor_out from a previous batch. Omit for the first batch.",
+        "limit": "query; optional, clamped to limits.max_batch_size",
+        "request_id": "query; optional idempotency key (or Idempotency-Key header)"
+      },
+      "response": {
+        "data": {
+          "batch_id": "uuid",
+          "table": "string",
+          "contract_version": "string",
+          "cursor_in": "string|null",
+          "cursor_out": "string|null",
+          "has_more": "boolean",
+          "row_count": "integer",
+          "status": "issued|acknowledged|failed",
+          "ack_status": "received|applied|failed|null",
+          "replayed": "boolean",
+          "rows": ["object: approved fields only, keyed by id"]
+        }
+      },
+      "errors": [
+        { "status": 401, "code": "UNAUTHENTICATED" },
+        { "status": 403, "code": "FORBIDDEN" },
+        { "status": 404, "code": "NOT_FOUND", "when": "table not in approved manifest" },
+        { "status": 422, "code": "INVALID_CURSOR" }
+      ]
+    },
+    {
+      "method": "GET",
+      "path": "/batches/{batch_id}",
+      "summary": "Batch status lookup for resume/debug (rows omitted).",
+      "response": {
+        "data": {
+          "batch_id": "uuid",
+          "table": "string",
+          "cursor_in": "string|null",
+          "cursor_out": "string|null",
+          "has_more": "boolean",
+          "row_count": "integer",
+          "status": "string",
+          "ack_status": "string|null",
+          "replayed": "boolean"
+        }
+      },
+      "errors": [
+        { "status": 401, "code": "UNAUTHENTICATED" },
+        { "status": 403, "code": "FORBIDDEN" },
+        { "status": 404, "code": "NOT_FOUND" }
+      ]
+    },
+    {
+      "method": "POST",
+      "path": "/batches/{batch_id}/ack",
+      "summary": "Destination acknowledgement for an issued batch.",
+      "body": {
+        "ack_status": "required; one of received | applied | failed",
+        "detail": "optional string, max 2000 chars (e.g. error description)"
+      },
+      "semantics": [
+        "Idempotent: repeating the same ack_status returns the stored state with replayed: true.",
+        "received -> applied is allowed; failed may be superseded by a later ack.",
+        "applied is terminal: any different ack returns 409 BATCH_ALREADY_ACKED."
+      ],
+      "response": {
+        "data": {
+          "batch_id": "uuid",
+          "table": "string",
+          "status": "string",
+          "ack_status": "string",
+          "acked_at": "ISO-8601",
+          "replayed": "boolean"
+        }
+      },
+      "errors": [
+        { "status": 401, "code": "UNAUTHENTICATED" },
+        { "status": 403, "code": "FORBIDDEN" },
+        { "status": 404, "code": "NOT_FOUND" },
+        { "status": 409, "code": "BATCH_ALREADY_ACKED" },
+        { "status": 422, "code": "VALIDATION_ERROR" }
+      ]
+    }
+  ],
+  "export_model": {
+    "ordering": "Rows are keyset-paginated on (cursor_column, id) ascending. Tables are exported independently; consume them in manifest order so FK parents land before children.",
+    "incremental": "After a table finishes (has_more=false), keep the final cursor_out and poll /exports/{table}?cursor=<cursor_out> for changes. Rows whose cursor_column is updated_at are re-exported on update; created_at-only tables are effectively append-only.",
+    "consistency_notes": [
+      "Rows inserted or updated while an export is in flight are picked up on subsequent polls as long as their cursor value sorts after the last exported position.",
+      "Deletes are hard deletes and produce no tombstones; run periodic full re-exports for reconciliation.",
+      "Tables with mutation_tracking 'none' or 'created_at' cannot detect in-place updates; see the integration guide."
+    ]
+  },
+  "approved_tables_summary": {
+    "count": 28,
+    "tables": [
+      "branches", "users", "profiles", "user_roles", "stores",
+      "product_categories", "suppliers", "products", "product_stock",
+      "stock_movements", "customers", "expense_categories", "expenses",
+      "vehicles", "shifts", "purchase_orders", "purchase_order_items",
+      "purchases", "purchase_items", "purchase_payments", "sales",
+      "sale_items", "payments", "credit_payments", "transfers",
+      "transfer_items", "trips", "deliveries"
+    ],
+    "excluded": [
+      "audit_logs", "offline_queue", "sync_operations", "sync_changes",
+      "sync_devices", "personal_access_tokens", "sessions", "cache", "jobs"
+    ],
+    "field_exclusions": {
+      "users": "whitelist only: id, name, email, created_at, updated_at (no password/remember_token)",
+      "profiles": ["national_id"],
+      "suppliers": ["bank_details"],
+      "stock_movements": ["device_info"],
+      "global": "any column matching /password|remember|secret|token|credential|api_key/i is dropped"
+    }
+  }
+}

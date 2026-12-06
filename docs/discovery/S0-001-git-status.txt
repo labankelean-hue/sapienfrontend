@@ -1,0 +1,124 @@
+On branch main
+Your branch is up to date with 'origin/main'.
+
+Changes to be committed:
+  (use "git restore --staged <file>..." to unstage)
+	deleted:    .env
+
+Changes not staged for commit:
+  (use "git add/rm <file>..." to update what will be committed)
+  (use "git restore <file>..." to discard changes in working directory)
+	modified:   .gitignore
+	modified:   dist-spa.zip
+	deleted:    dist-spa/assets/client.server-CRCUMKo7.js
+	deleted:    dist-spa/assets/index-BCPvwuQy.css
+	deleted:    dist-spa/assets/index-pZQlvvGK.js
+	modified:   dist-spa/index.html
+	modified:   dist-spa/sw.js
+	modified:   dist-spa/workbox-5cb67add.js
+	modified:   package-lock.json
+	modified:   package.json
+	modified:   spa/index.html
+	modified:   spa/tanstack-start-stub.ts
+	modified:   src/app/App.tsx
+	modified:   src/components/NotificationBell.tsx
+	modified:   src/components/OnlineStatusPill.tsx
+	modified:   src/components/PageHeader.tsx
+	modified:   src/components/PagePlaceholder.tsx
+	modified:   src/components/ReceiptPrint.tsx
+	modified:   src/components/layout/AppShell.tsx
+	modified:   src/components/ui/badge.tsx
+	modified:   src/components/ui/button.tsx
+	modified:   src/components/ui/card.tsx
+	modified:   src/components/ui/dialog.tsx
+	modified:   src/components/ui/input.tsx
+	modified:   src/components/ui/select.tsx
+	modified:   src/components/ui/table.tsx
+	modified:   src/components/ui/textarea.tsx
+	modified:   src/hooks/useLowStockCount.ts
+	deleted:    src/hooks/useOfflineSync.ts
+	deleted:    src/hooks/useOnlineStatus.ts
+	modified:   src/hooks/useOpenShift.ts
+	modified:   src/integrations/supabase/auth-attacher.ts
+	modified:   src/integrations/supabase/client.ts
+	modified:   src/lib/auth.tsx
+	modified:   src/lib/erp.ts
+	modified:   src/lib/mpesa.functions.ts
+	modified:   src/lib/offline-db.ts
+	modified:   src/lib/staff.functions.ts
+	modified:   src/pages/AuditLogs.tsx
+	modified:   src/pages/Auth.tsx
+	modified:   src/pages/Credits.tsx
+	modified:   src/pages/Customers.tsx
+	modified:   src/pages/Dashboard.tsx
+	modified:   src/pages/Distributor.tsx
+	modified:   src/pages/Driver.tsx
+	modified:   src/pages/Inventory.tsx
+	modified:   src/pages/OfflineQueue.tsx
+	modified:   src/pages/POS.tsx
+	modified:   src/pages/Products.tsx
+	modified:   src/pages/Purchases.tsx
+	modified:   src/pages/Reports.tsx
+	modified:   src/pages/Sales.tsx
+	modified:   src/pages/Settings.tsx
+	modified:   src/pages/Shifts.tsx
+	modified:   src/pages/Staff.tsx
+	modified:   src/pages/Stores.tsx
+	modified:   src/pages/SupplierDashboard.tsx
+	modified:   src/pages/Suppliers.tsx
+	modified:   src/pages/Transfers.tsx
+	modified:   src/routeTree.gen.ts
+	modified:   src/router.tsx
+	modified:   src/styles.css
+	modified:   vite.config.ts
+
+Untracked files:
+  (use "git add <file>..." to include in what will be committed)
+	.tools/
+	QODER_TASK_ELECTRON_POS_PARITY.md
+	SAPIEN_AGRO_SUITE_DEVELOPER_EXECUTION_TASKLIST.md
+	backend/
+	dist-spa/.htaccess
+	dist-spa/assets/index-B01TMoq0.js
+	dist-spa/assets/index-CEDvPcDN.css
+	dist-spa/desktop-bridge.js
+	docs/
+	make-zip.cjs
+	nul
+	pos-desktop/
+	probe-latest.json
+	probe-now.json
+	public/.htaccess
+	public/desktop-bridge.js
+	release-upload/
+	res2.jsonl
+	sapien-api.zip
+	sappen ssh acces/
+	src/components/OfflineNotice.tsx
+	src/hooks/useRemoteReady.ts
+	src/hooks/useSyncStatus.ts
+	src/hooks/useWholesaleSales.ts
+	src/integrations/api/
+	src/lib/credit-reconciliation.test.ts
+	src/lib/credit-reconciliation.ts
+	src/lib/desktop.ts
+	src/lib/downloads.test.ts
+	src/lib/downloads.ts
+	src/lib/offline-actions.test.ts
+	src/lib/offline-actions.ts
+	src/lib/offline-db.test.ts
+	src/lib/pricing.ts
+	src/lib/remote-ready.test.ts
+	src/lib/server-api.ts
+	src/lib/sync-engine.test.ts
+	src/lib/sync-engine.ts
+	src/lib/uuid.ts
+	src/pages/Download.tsx
+	src/pages/RecordSale.tsx
+	src/pages/distributor/
+	src/pages/offline-pages.test.ts
+	src/test/
+	supabase/data-export/
+	supabase/dump-all.sql
+	vitest.config.ts
+

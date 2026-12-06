@@ -1,0 +1,19 @@
+=== tool versions ===
+v24.22.3
+11.19.1
+PHP 8.4.28 (cli) (built: Nov 18 2026 00:57:45) (NTS Visual C++ 2022 x64)
+Composer version 2.11.2 2026-11-10 10:09:37
+git version 2.56.1.windows.1
+=== counts ===
+156
+583
+134
+56
+13
+10
+9
+=== corrected detail ===
+backend migrations: 13 files
+backend tests: 10 Feature + 1 Unit + ( Pest/PHPUnit via artisan test )
+frontend+desktop test files: 8 (7 vitest in src/, 1 node parity.test.js in pos-desktop/)
+tracked files: 156 | untracked (excl. ignored): 583

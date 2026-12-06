@@ -1,0 +1,34 @@
+{
+  "name": "sapien-pos-desktop",
+  "version": "1.0.7",
+  "description": "Offline-first desktop POS",
+  "main": "dist-electron/main.js",
+  "scripts": {
+    "compile": "tsc -p tsconfig.json",
+    "renderer": "node scripts/build-renderer.js",
+    "build": "npm run compile && npm run renderer",
+    "start": "npm run build && electron .",
+    "dist": "npm run build && electron-builder && node scripts/package-release.js",
+    "dist:win": "npm run build && electron-builder --win && node scripts/package-release.js",
+    "dist:linux": "npm run build && electron-builder --linux && node scripts/package-release.js",
+    "verify": "node scripts/verify-release.js",
+    "test": "npm run compile && node test/parity.test.js"
+  },
+  "keywords": [],
+  "author": "Pandatechs",
+  "license": "UNLICENSED",
+  "type": "commonjs",
+  "productName": "Sapien POS",
+  "dependencies": {
+    "bcryptjs": "3.0.3",
+    "better-sqlite3": "13.2.0"
+  },
+  "devDependencies": {
+    "@types/bcryptjs": "2.4.6",
+    "@types/better-sqlite3": "9.6.0",
+    "@types/node": "26.6.11",
+    "electron": "45.6.1",
+    "electron-builder": "26.18.0",
+    "typescript": "^5.9.3"
+  }
+}

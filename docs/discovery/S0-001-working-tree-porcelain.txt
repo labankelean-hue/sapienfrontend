@@ -1,0 +1,111 @@
+D  .env
+ M .gitignore
+ M dist-spa.zip
+ D dist-spa/assets/client.server-CRCUMKo7.js
+ D dist-spa/assets/index-BCPvwuQy.css
+ D dist-spa/assets/index-pZQlvvGK.js
+ M dist-spa/index.html
+ M dist-spa/sw.js
+ M dist-spa/workbox-5cb67add.js
+ M package-lock.json
+ M package.json
+ M spa/index.html
+ M spa/tanstack-start-stub.ts
+ M src/app/App.tsx
+ M src/components/NotificationBell.tsx
+ M src/components/OnlineStatusPill.tsx
+ M src/components/PageHeader.tsx
+ M src/components/PagePlaceholder.tsx
+ M src/components/ReceiptPrint.tsx
+ M src/components/layout/AppShell.tsx
+ M src/components/ui/badge.tsx
+ M src/components/ui/button.tsx
+ M src/components/ui/card.tsx
+ M src/components/ui/dialog.tsx
+ M src/components/ui/input.tsx
+ M src/components/ui/select.tsx
+ M src/components/ui/table.tsx
+ M src/components/ui/textarea.tsx
+ M src/hooks/useLowStockCount.ts
+ D src/hooks/useOfflineSync.ts
+ D src/hooks/useOnlineStatus.ts
+ M src/hooks/useOpenShift.ts
+ M src/integrations/supabase/auth-attacher.ts
+ M src/integrations/supabase/client.ts
+ M src/lib/auth.tsx
+ M src/lib/erp.ts
+ M src/lib/mpesa.functions.ts
+ M src/lib/offline-db.ts
+ M src/lib/staff.functions.ts
+ M src/pages/AuditLogs.tsx
+ M src/pages/Auth.tsx
+ M src/pages/Credits.tsx
+ M src/pages/Customers.tsx
+ M src/pages/Dashboard.tsx
+ M src/pages/Distributor.tsx
+ M src/pages/Driver.tsx
+ M src/pages/Inventory.tsx
+ M src/pages/OfflineQueue.tsx
+ M src/pages/POS.tsx
+ M src/pages/Products.tsx
+ M src/pages/Purchases.tsx
+ M src/pages/Reports.tsx
+ M src/pages/Sales.tsx
+ M src/pages/Settings.tsx
+ M src/pages/Shifts.tsx
+ M src/pages/Staff.tsx
+ M src/pages/Stores.tsx
+ M src/pages/SupplierDashboard.tsx
+ M src/pages/Suppliers.tsx
+ M src/pages/Transfers.tsx
+ M src/routeTree.gen.ts
+ M src/router.tsx
+ M src/styles.css
+ M vite.config.ts
+?? .tools/
+?? QODER_TASK_ELECTRON_POS_PARITY.md
+?? SAPIEN_AGRO_SUITE_DEVELOPER_EXECUTION_TASKLIST.md
+?? backend/
+?? dist-spa/.htaccess
+?? dist-spa/assets/index-B01TMoq0.js
+?? dist-spa/assets/index-CEDvPcDN.css
+?? dist-spa/desktop-bridge.js
+?? docs/
+?? make-zip.cjs
+?? nul
+?? pos-desktop/
+?? probe-latest.json
+?? probe-now.json
+?? public/.htaccess
+?? public/desktop-bridge.js
+?? release-upload/
+?? res2.jsonl
+?? sapien-api.zip
+?? "sappen ssh acces/"
+?? src/components/OfflineNotice.tsx
+?? src/hooks/useRemoteReady.ts
+?? src/hooks/useSyncStatus.ts
+?? src/hooks/useWholesaleSales.ts
+?? src/integrations/api/
+?? src/lib/credit-reconciliation.test.ts
+?? src/lib/credit-reconciliation.ts
+?? src/lib/desktop.ts
+?? src/lib/downloads.test.ts
+?? src/lib/downloads.ts
+?? src/lib/offline-actions.test.ts
+?? src/lib/offline-actions.ts
+?? src/lib/offline-db.test.ts
+?? src/lib/pricing.ts
+?? src/lib/remote-ready.test.ts
+?? src/lib/server-api.ts
+?? src/lib/sync-engine.test.ts
+?? src/lib/sync-engine.ts
+?? src/lib/uuid.ts
+?? src/pages/Download.tsx
+?? src/pages/RecordSale.tsx
+?? src/pages/distributor/
+?? src/pages/offline-pages.test.ts
+?? src/test/
+?? supabase/data-export/
+?? supabase/dump-all.sql
+?? vitest.config.ts

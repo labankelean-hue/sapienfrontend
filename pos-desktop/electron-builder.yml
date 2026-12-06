@@ -1,0 +1,57 @@
+appId: co.ke.pandatechs.sapienpos
+productName: Sapien POS
+directories:
+  buildResources: build
+  output: release
+files:
+  - dist-electron/**/*
+  - renderer/**/*
+asar: true
+# Native modules must live outside the asar archive to be dlopen'ed.
+asarUnpack:
+  - "**/*.node"
+# better-sqlite3 ships Node-API prebuilds that are ABI-stable across Node and
+# Electron, so no native rebuild is required (avoids a C++ toolchain at build time).
+npmRebuild: false
+win:
+  target:
+    - target: nsis
+      arch: [x64]
+  artifactName: SapienPOS-Setup-${version}-${arch}.${ext}
+  # icon is picked up automatically from buildResources (build/icon.png)
+nsis:
+  oneClick: false
+  perMachine: false
+  allowToChangeInstallationDirectory: true
+  createDesktopShortcut: true
+  createStartMenuShortcut: true
+  shortcutName: Sapien POS
+  menuCategory: Sapien
+  # User data (SQLite DB, config) lives in %APPDATA%/Sapien POS and is
+  # intentionally NOT removed on uninstall.
+  deleteAppDataOnUninstall: false
+  runAfterFinish: true
+  # Assisted installer wizard: welcome → (optional license) → install dir →
+  # progress → finish with "Launch Sapien POS". Reinstalling over an existing
+  # installation is an in-place upgrade; app data is never touched.
+linux:
+  target:
+    - AppImage
+    - deb
+  category: Office
+  synopsis: Offline-first agrovet POS
+  executableName: sapien-pos
+  maintainer: Pandatechs <support@pandatechs.co.ke>
+  artifactName: sapien-pos-${version}-${arch}.${ext}
+deb:
+  depends:
+    - libgtk-3-0
+    - libnotify4
+    - libnss3
+    - libxss1
+    - libxtst6
+    - xdg-utils
+    - libatspi2.0-0
+    - libuuid1
+    - libsecret-1-0
+publish: null

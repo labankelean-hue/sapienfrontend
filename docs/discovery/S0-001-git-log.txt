@@ -1,0 +1,20 @@
+969277e Update @lovable.dev/vite-tanstack-config to 2.28.0
+faddd08 Work in progress
+b3b6946 Fix: Simplify ENUM type creation using CREATE TYPE IF NOT EXISTS instead of DO block
+079d1bb Fix: Remove trigger creation from erp_core.sql - move to rpcs_triggers.sql after functions are defined
+ba66876 Fix: Remove foreign key constraints on non-existent tables (products, branches) to allow migration to run
+cc24632 Fix: Database migration SQL syntax and add comprehensive execution instructions
+8b75ef9 Fix: Correct invalid VITE_SUPABASE_PUBLISHABLE_KEY to match correct project
+9f43fb1 Save: ERP changes, Supabase auth fixes, migrations, expense spec
+ecc6003 Fixed POS flow & admin shifts
+ef3e293 Changes
+fd10a89 Changes
+b2e912e Changes
+176368d Changes
+0030b3b Changes
+5dfd975 Fixed auth logo, banner, and icons
+1a6046e Changes
+471d97a Changes
+0dfc4b1 Changes
+f172fe8 Changes
+e7d13f0 Changes
